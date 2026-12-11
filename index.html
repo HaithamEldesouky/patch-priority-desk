@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Patch Priority Desk - what to patch first</title>
+  <meta name="description" content="Paste your CVE list. See what is exploited now (CISA KEV), how likely exploitation is (EPSS) and what to patch first, with a ring plan and a change request. Runs in your browser.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <h1>Patch Priority Desk</h1>
+      <p class="lead">Too many patches, one maintenance window. Paste your CVE list and see what to patch first, from public exploit data. Free, no sign-up, runs in your browser.</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+
+    <section class="card" id="rank-section">
+      <h2>1. Rank your patch list</h2>
+      <p>Paste anything with CVE ids: a scanner export, a vendor advisory or a plain list. On a line with one CVE, a number is read as the count of affected machines and the word "internet" marks them as internet-facing.</p>
+      <form id="rank-form">
+        <label for="cve-input">CVE list</label>
+        <textarea id="cve-input" rows="7" placeholder="CVE-2024-21412, 40, internet&#10;CVE-2023-36884 120"></textarea>
+        <div class="row">
+          <button type="submit">Rank</button>
+          <button type="button" id="sample-btn" class="secondary">Load a sample list</button>
+        </div>
+      </form>
+      <div id="results"></div>
+      <details class="rules"><summary>How the score works</summary>
+        <p id="rules-text">Points: in CISA KEV (exploited in the wild) +50; known ransomware use +10; EPSS probability x 30; CVSS 9+ = +20, 7+ = +10, 4+ = +5; internet-facing +15; affected machines 100+ = +10, 10+ = +6, 1+ = +3. Tier: 70+ = P1 Patch now (3 days), 50+ = P2 This week (7 days), 25+ = P3 This month (30 days), else P4 Normal cycle (90 days). Exploited and internet-facing, or exploited with ransomware use, is always P1.</p>
+      </details>
+    </section>
+
+    <section class="card" id="search-section">
+      <h2>2. What is being exploited now?</h2>
+      <p>Search the CISA Known Exploited Vulnerabilities catalog by vendor or product.</p>
+      <form id="search-form" class="inline">
+        <label>Vendor <input id="q-vendor" maxlength="60" placeholder="Microsoft"></label>
+        <label>Product <input id="q-product" maxlength="60" placeholder="Exchange"></label>
+        <label>Added in last
+          <select id="q-since"><option value="0">any time</option><option value="7">7 days</option><option value="30" selected>30 days</option><option value="90">90 days</option><option value="365">1 year</option></select>
+        </label>
+        <label class="check"><input type="checkbox" id="q-ransom"> Ransomware only</label>
+        <button type="submit">Search</button>
+      </form>
+      <div id="search-results"></div>
+    </section>
+
+    <section class="card" id="plan-section">
+      <h2>3. Patch plan and change request</h2>
+      <p>Turns the ranking into rings: pilot on IT machines, then broad, then the rest. P1 does not wait for the window.</p>
+      <form id="plan-form" class="inline">
+        <label>Weekly window
+          <select id="p-day"><option>Sun</option><option>Mon</option><option>Tue</option><option>Wed</option><option>Thu</option><option>Fri</option><option selected>Sat</option></select>
+        </label>
+        <label>Starts <input id="p-start" value="22:00" maxlength="5" size="5"></label>
+        <label>Pilot days <input id="p-pilot" type="number" min="1" max="14" value="2"></label>
+        <button type="submit">Build plan</button>
+      </form>
+      <div id="plan"></div>
+      <label for="change-request">Change request draft</label>
+      <textarea id="change-request" rows="10" readonly></textarea>
+      <button type="button" id="copy-btn" class="secondary">Copy</button>
+    </section>
+
+    <section id="assistant" class="assistant card" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">4. Ask the Patch Priority Desk assistant</h2>
+      <p>Ask in plain words: how urgent a CVE is, what is exploited for a vendor, or a plan for the list above. It uses the same tools as the page. It needs your own AI provider key (OpenRouter has free models); the ranking above works without one.</p>
+      <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens.</p>
+      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap small muted">
+    <p id="data-info">Data: CISA KEV catalog, FIRST EPSS and CVE.org records, fetched live from their public APIs by your browser.</p>
+    <p>Guidance only: test patches before you deploy them. Your CVE list stays in your browser; it is sent only to the public data APIs above (and, if you use the assistant, to the AI provider you choose).</p>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+  <script type="module" src="site.js"></script>
+</body>
+</html>

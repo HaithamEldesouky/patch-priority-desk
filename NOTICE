@@ -1,0 +1,10 @@
+Patch Priority Desk
+Copyright (c) 2026 Haitham Eldesouky (MIT, see LICENSE)
+
+This site includes the agentic-web browser runtime (runtime/) and was agentified with the
+agentify-website skill, both from https://github.com/cognizant-ai-labs/agentic-web
+(Apache License 2.0, runtime/LICENSE.txt), upstream commit 7d99d63 (2026-12-09).
+
+Data: CISA Known Exploited Vulnerabilities catalog (public domain, via the cisagov/kev-data
+GitHub mirror), FIRST EPSS (api.first.org), CVE.org CVE records (cveawg.mitre.org).
+This site is not affiliated with or endorsed by CISA, FIRST or MITRE.

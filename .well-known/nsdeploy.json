@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "patch_priority_desk",
+      "front_man": "patch_priority_assistant",
+      "aliases": [
+        "patch_priority_desk",
+        "patch_priority_assistant"
+      ],
+      "url": "patch_priority_desk"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

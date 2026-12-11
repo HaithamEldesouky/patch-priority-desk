@@ -1,0 +1,83 @@
+{
+  "brand": "Patch Priority Desk Assistant",
+  "networks": [
+    {
+      "name": "patch_priority_desk",
+      "front_man": "patch_priority_assistant",
+      "hocon": "./patch_priority_desk.network.json",
+      "description": "Ask which patches to install first: it ranks CVEs by real exploitation data and plans the rollout.",
+      "tags": [
+        "agentified-website",
+        "it-operations",
+        "security",
+        "patching"
+      ],
+      "sample_queries": [
+        "How urgent is CVE-2024-21412? We have it on 40 internet-facing laptops.",
+        "Which Fortinet vulnerabilities were added to the exploited list in the last 90 days?",
+        "Put CVE-2025-21418, CVE-2024-38077 and CVE-2025-21311 on the page and rank them.",
+        "Build a patch plan for the list on the page with a Friday 20:00 window.",
+        "Install these patches on my servers for me."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "patch_priority_desk",
+    "front_man": "patch_priority_assistant",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#0f4c75"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "patch_priority_desk",
+        "front_man": "patch_priority_assistant",
+        "aliases": [
+          "patch_priority_desk",
+          "patch_priority_assistant"
+        ],
+        "url": "patch_priority_desk"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_desk_state",
+      "rank_cves",
+      "search_exploited",
+      "set_patch_list",
+      "build_patch_plan"
+    ]
+  }
+}
